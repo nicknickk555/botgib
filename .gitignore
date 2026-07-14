@@ -1,0 +1,18 @@
+# Local design sources and review exports
+/*.pptx
+/*.png
+/140726++gibbot/
+/sources/
+/README.txt
+
+# Superseded screen drafts
+/screens/02_*.html
+/screens/03_*.html
+/screens/04_*.html
+/screens/05_*.html
+/screens/06_*.html
+/screens/07_*.html
+
+# Unused image variants
+/assets/ppt-bottom-comparison.png
+/assets/bottom-response-contrast.png

@@ -1,0 +1,23 @@
+{
+  "chapter": "BOTTOM + TYPAR — Controlled Bottom Interface",
+  "entry": "index.html",
+  "shell": "chapter.html",
+  "assets": [
+    "assets/bottom-compare.png",
+    "assets/bottom-architecture.png",
+    "assets/bottom-response.png"
+  ],
+  "screens": [
+    {
+      "id": "01",
+      "title": "The Controlled Bottom System",
+      "file": "screens/01_the_missing_bottom_layer.html",
+      "replaces": ["01", "02", "03", "04", "05", "06", "07"]
+    },
+    {
+      "id": "08",
+      "title": "Interactive Design Calculator",
+      "file": "screens/08_interactive_design_calculator.html"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 — The Controlled Bottom System</title>
+<style>
+:root{--ink:#17344f;--blue:#4273a4;--soil:#aa914d;--gold:#ffc400;--green:#39671e;--line:#dbe4ec;--muted:#64798b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#f4f7f9,#fff 42%,#f0f4f6)}button{font:inherit}
+.boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#f4f7f9;color:var(--ink);font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;transition:opacity .22s ease,visibility 0s linear .22s}.boot span{display:flex;align-items:center;gap:12px}.boot i{width:34px;height:4px;border-radius:99px;background:var(--gold);animation:boot 1s ease-in-out infinite alternate}@keyframes boot{to{width:70px}}body.ready .boot{opacity:0;visibility:hidden}
+.page{width:min(1500px,96vw);margin:0 auto;padding:22px 0 28px}.head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:15px}.kicker{color:var(--blue);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:900}h1{margin:6px 0 0;font-size:clamp(38px,4.6vw,72px);line-height:.95;letter-spacing:-.055em}.badge{width:76px;height:76px;border-radius:18px;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.1em;font-weight:900}.badge b{display:block;color:var(--gold);font-size:25px;line-height:1}
+.thesis{display:flex;justify-content:space-between;gap:20px;align-items:center;border:1px solid #e3dcc0;border-left:7px solid var(--gold);background:#fffdf5;padding:13px 18px;margin-bottom:15px}.thesis strong{font-size:clamp(17px,1.8vw,26px);letter-spacing:-.025em}.thesis span{color:var(--muted);font-size:12px;white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:16px}.visual-card,.story{border:1px solid var(--line);background:#fff;box-shadow:0 18px 44px rgba(23,52,79,.08)}.visual-card{position:relative;min-height:610px;overflow:hidden;padding:54px 16px 16px}.source{position:absolute;right:18px;top:22px;z-index:4;font-size:9px;letter-spacing:.12em;font-weight:900;color:var(--blue);text-transform:uppercase}.pair{height:100%;min-height:540px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.pair figure{margin:0;min-width:0;border:1px solid var(--line);background:#fff;display:grid;grid-template-rows:1fr auto;overflow:hidden}.pair img{display:block;width:100%;height:100%;min-height:470px;object-fit:contain}.pair figcaption{padding:10px 12px;background:var(--ink);color:#fff;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.story{padding:22px;display:flex;flex-direction:column}.eyebrow{color:var(--soil);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:900}.story h2{font-size:clamp(25px,2.4vw,38px);line-height:1.04;letter-spacing:-.04em;margin:9px 0 12px}.story>p{color:#526d82;line-height:1.52;margin:0 0 16px}.sequence{display:grid;gap:8px}.beat{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:10px}.beat i{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#eef3f6;color:var(--blue);font-style:normal;font-weight:900;font-size:11px}.beat b{display:block;font-size:13px}.beat span{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:2px}.equation{margin-top:auto;border:1px solid #e6dfc2;background:#fffdf5;padding:13px 14px}.equation b{display:block;font-size:13px}.equation span{display:block;color:#685f41;font-size:11px;line-height:1.45;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.strip div{border-top:4px solid var(--blue);background:#fff;padding:12px 14px;box-shadow:0 8px 22px rgba(23,52,79,.06)}.strip div:nth-child(2){border-color:var(--soil)}.strip div:nth-child(3){border-color:var(--gold)}.strip b{font-size:12px}.strip span{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+@media(max-width:1000px){.main{grid-template-columns:1fr}.visual-card{min-height:520px}.story{min-height:430px}}@media(max-width:680px){.head{grid-template-columns:1fr}.badge{display:none}.thesis{align-items:flex-start;flex-direction:column}.thesis span{white-space:normal}.source{display:none}.visual-card{min-height:420px;padding-top:16px}.pair{grid-template-columns:1fr;min-height:0}.pair img{min-height:340px}.strip{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="boot" aria-hidden="true"><span>Bottom + Typar <i></i></span></div>
+<main class="page">
+  <header class="head"><div><div class="kicker">Bottom + Typar · System principle</div><h1>ONE BOTTOM. THREE CONTROLS.</h1></div><div class="badge"><span><b>01</b>SYSTEM</span></div></header>
+  <section class="thesis"><strong>The wall guides the root. The bottom completes the biological programme.</strong><span>Architecture → timing → response</span></section>
+  <section class="main">
+    <article class="visual-card">
+      <div class="source">Original PNG</div>
+      <div class="pair">
+        <figure><img src="../assets/bottom-architecture.png?v=2" alt="Bottom and Typar architecture without roots"><figcaption>01 · Layer architecture</figcaption></figure>
+        <figure><img src="../assets/bottom-response.png?v=2" alt="Bottom and Typar biological root response"><figcaption>02 · Biological response</figcaption></figure>
+      </div>
+    </article>
+    <aside class="story" aria-live="polite">
+      <div class="eyebrow">Complete system</div>
+      <h2>The physical stack and the biological result are one system.</h2>
+      <p>Read the pair together: the left diagram defines the layers; the right diagram shows the root response produced by the same Bottom, Typar and Air-Bag assembly.</p>
+      <div class="sequence">
+        <div class="beat"><i>1</i><div><b>PATHWAY</b><span>The architecture controls where the root can travel.</span></div></div>
+        <div class="beat"><i>2</i><div><b>TIMING</b><span>Membrane grade and airflow control when drying becomes decisive.</span></div></div>
+        <div class="beat"><i>3</i><div><b>ADAPTATION</b><span>Coverage, clearance and climate can now be configured.</span></div></div>
+      </div>
+      <div class="equation"><b>Design logic</b><span>Geometry gives the pathway. Typar gives the timing. Climate gives the intensity.</span></div>
+    </aside>
+  </section>
+  <section class="strip"><div><b>GEOMETRY</b><span>Bottom cells and an open perimeter distribute the pathway.</span></div><div><b>TYPAR</b><span>The membrane provides contact and a controlled delay.</span></div><div><b>CLIMATE</b><span>The Air-Bag supplies the drying intensity that triggers branching.</span></div></section>
+</main>
+<script>window.addEventListener('load',()=>setTimeout(()=>document.body.classList.add('ready'),1400));</script>
+</body>
+</html>

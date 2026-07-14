@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 — Interactive Design Calculator</title>
+<style>
+:root{--ink:#17344f;--blue:#4273a4;--soil:#aa914d;--gold:#ffc400;--green:#39671e;--line:#dbe4ec;--muted:#64798b;--paper:#f4f7f9}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#f4f7f9,#fff 42%,#f0f4f6)}button,input,select{font:inherit}.page{width:min(1500px,96vw);margin:0 auto;padding:22px 0 28px}.head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;margin-bottom:15px}.kicker{color:var(--blue);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:900}h1{margin:6px 0 0;font-size:clamp(38px,4.6vw,72px);line-height:.95;letter-spacing:-.055em}.badge{width:76px;height:76px;border-radius:18px;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.1em;font-weight:900}.badge b{display:block;color:var(--gold);font-size:25px;line-height:1}
+.bridge{display:grid;grid-template-columns:minmax(220px,.55fr) 1.45fr;gap:16px;align-items:center;border:1px solid #e3dcc0;border-left:7px solid var(--gold);background:#fffdf5;padding:10px 14px;margin-bottom:15px}.reference{height:108px;overflow:hidden;background:#fff}.reference img{display:block;width:100%;height:100%;object-fit:contain;object-position:center 57%}.bridge strong{font-size:clamp(17px,1.7vw,25px);letter-spacing:-.025em}.bridge p{margin:5px 0 0;color:#685f41;font-size:12px;line-height:1.45}
+.main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);gap:16px}.card{border:1px solid var(--line);background:#fff;box-shadow:0 18px 44px rgba(23,52,79,.08);padding:20px}.label{color:var(--soil);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:900}.card h2{margin:6px 0 5px;font-size:clamp(24px,2.3vw,35px);letter-spacing:-.035em}.intro{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}.preset{border:1px solid var(--line);border-radius:8px;background:#f8fafb;color:var(--ink);padding:10px;text-align:left;cursor:pointer}.preset b{display:block;font-size:17px}.preset span{font-size:9px;color:var(--muted);font-weight:800}.preset.active{border-color:var(--gold);box-shadow:inset 0 -3px var(--gold);background:#fff}
+.workbench{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:stretch}.diagram{min-height:380px;border:1px solid var(--line);background:linear-gradient(#eef4f7,#fff);display:grid;place-items:center;padding:10px}.diagram svg{width:100%;height:100%;max-height:410px}.air{stroke-dasharray:46 15;animation:air 2.1s linear infinite}@keyframes air{to{stroke-dashoffset:-61}}.rootPulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:center}@keyframes pulse{50%{transform:scale(1.06);opacity:.78}}
+.controls{display:grid;gap:8px}.field{border:1px solid var(--line);padding:9px 10px;background:#fff}.field label{display:flex;justify-content:space-between;gap:12px;font-size:10px;font-weight:900}.field output{color:var(--soil)}input[type=range]{width:100%;accent-color:var(--blue);margin:7px 0 0}.selects{display:grid;grid-template-columns:1fr 1fr;gap:8px}.selects select{width:100%;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px;font-size:10px;font-weight:800}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px}.metric{border:1px solid var(--line);background:#f8fafb;padding:11px}.metric b{display:block;font-size:22px;letter-spacing:-.03em}.metric span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:900}.score{margin-top:10px;padding:13px;border:1px solid #e3dcc0;background:#fffdf5}.score-line{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px}.score-line b{font-size:21px}.gauge{height:9px;border-radius:99px;background:#e1e7eb;overflow:hidden;margin-top:8px}.gauge i{display:block;width:50%;height:100%;background:linear-gradient(90deg,var(--blue),var(--green),var(--gold));transition:width .25s}
+.logic{display:grid;gap:8px;margin-top:13px}.logic div{display:grid;grid-template-columns:30px 1fr;gap:9px;border-top:1px solid var(--line);padding-top:9px}.logic i{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#eef3f6;color:var(--blue);font-style:normal;font-weight:900;font-size:10px}.logic b{display:block;font-size:12px}.logic span{display:block;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.38}.note{margin-top:13px;border-left:4px solid var(--soil);padding:9px 11px;background:#f8fafb;color:#516b7e;font-size:10px;line-height:1.45}
+@media(max-width:1100px){.main{grid-template-columns:1fr}.workbench{grid-template-columns:1fr .75fr}}@media(max-width:720px){.head,.bridge,.workbench{grid-template-columns:1fr}.badge{display:none}.presets,.results,.selects{grid-template-columns:1fr 1fr}.reference{height:190px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><div><div class="kicker">Bottom + Typar · From principle to configuration</div><h1>TUNE THE INTERFACE.</h1></div><div class="badge"><span><b>08</b>DESIGN</span></div></header>
+  <section class="bridge">
+    <div class="reference"><img src="../assets/bottom-response.png?v=2" alt="Bottom and Typar root response"></div>
+    <div><strong>The response is established. Now configure the conditions that produce it.</strong><p>The same Bottom, Typar and Air-Bag logic continues below as an adjustable comparative model.</p></div>
+  </section>
+  <section class="main">
+    <article class="card">
+      <div class="label">Geometry + climate</div><h2>Configure the Hybrid Bottom</h2><p class="intro">Choose a vessel, then tune membrane coverage, clearance, diffuser angle and humidity.</p>
+      <div class="presets"><button class="preset" data-preset="R51"><b>R51</b><span>Ø102 · h100</span></button><button class="preset" data-preset="R76"><b>R76</b><span>Ø152 · h150</span></button><button class="preset active" data-preset="R108"><b>R108</b><span>Ø216 · h200</span></button><button class="preset" data-preset="R146"><b>R146</b><span>Ø292 · h260</span></button></div>
+      <div class="workbench">
+        <div class="diagram">
+          <svg viewBox="0 0 650 440" aria-label="Calculated Hybrid Bottom plan">
+            <defs><radialGradient id="base"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d8e3ea"/></radialGradient><pattern id="fabric" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#39671e"/><path d="M0 8L6 2L14 9M0 2L7 9L14 1" fill="none" stroke="#fff" stroke-width="2"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4273a4"/></marker></defs>
+            <text id="presetText" x="325" y="28" text-anchor="middle" fill="#17344f" font-size="17" font-weight="900">R108 · Ø216 mm · h 200 mm</text>
+            <ellipse cx="325" cy="225" rx="230" ry="145" fill="url(#base)" stroke="#4273a4" stroke-width="4"/>
+            <ellipse id="typarDisk" cx="325" cy="225" rx="198" ry="125" fill="url(#fabric)" stroke="#17344f" stroke-width="3"/>
+            <ellipse cx="325" cy="225" rx="222" ry="137" fill="none" stroke="#ffc400" stroke-width="12" opacity=".92"/>
+            <path class="air" d="M50 355C120 326 177 308 221 282" fill="none" stroke="#4273a4" stroke-width="6" marker-end="url(#arrow)"/><path class="air" d="M600 355C530 326 473 308 429 282" fill="none" stroke="#4273a4" stroke-width="6" marker-end="url(#arrow)"/>
+            <g class="rootPulse"><circle cx="325" cy="204" r="34" fill="rgba(255,196,0,.28)"/><circle cx="325" cy="204" r="9" fill="#ffc400" stroke="#fff" stroke-width="3"/></g>
+            <text x="325" y="229" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">TYPAR</text><text id="coverageText" x="325" y="251" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">74.3% coverage</text><text x="325" y="415" text-anchor="middle" fill="#39671e" font-size="13" font-weight="900">OPEN RING + AIR-BAG</text>
+          </svg>
+        </div>
+        <div class="controls">
+          <div class="field"><label>Typar coverage <output id="coverOut">74.3%</output></label><input id="coverage" type="range" min="45" max="92" step="0.1" value="74.3"></div>
+          <div class="field"><label>Air-Bag clearance <output id="gapOut">20 mm</output></label><input id="gap" type="range" min="5" max="50" step="1" value="20"></div>
+          <div class="field"><label>Diffuser angle <output id="angleOut">32°</output></label><input id="angle" type="range" min="15" max="45" step="1" value="32"></div>
+          <div class="field"><label>Ambient humidity <output id="rhOut">58%</output></label><input id="rh" type="range" min="40" max="95" step="1" value="58"></div>
+          <div class="selects"><select id="grade" aria-label="Typar grade"><option value="SF16">SF16 · reference</option><option value="SF20" selected>SF20 · verified</option><option value="SF32">SF32 · verified</option></select><select id="climate" aria-label="Climate"><option value="kyiv" selected>Kyiv</option><option value="london">London</option><option value="optimised">Optimised London</option></select></div>
+        </div>
+      </div>
+    </article>
+    <aside class="card">
+      <div class="label">Comparative outputs</div><h2>Design response</h2><p class="intro">Use the indicators to compare configurations before physical calibration.</p>
+      <div class="results"><div class="metric"><b id="areaTotal">366.4 cm²</b><span>Bottom area</span></div><div class="metric"><b id="areaTypar">272.2 cm²</b><span>Typar area</span></div><div class="metric"><b id="areaOpen">94.2 cm²</b><span>Open ring</span></div><div class="metric"><b id="typarDiameter">186 mm</b><span>Typar diameter</span></div><div class="metric"><b id="airIndex">0.78</b><span>Air renewal</span></div><div class="metric"><b id="dryTime">9.8 h</b><span>Drying time</span></div><div class="metric"><b id="pruneIndex">0.72</b><span>Pruning index</span></div><div class="metric"><b id="laterals">7.4</b><span>Relative laterals/day</span></div></div>
+      <div class="score"><div class="score-line"><span>Biophysical score</span><b id="scoreValue">72 / 100</b></div><div class="gauge"><i id="scoreBar"></i></div></div>
+      <div class="logic"><div><i>1</i><p><b>Geometry sets the pathway.</b><span>Radius and coverage balance a soft centre with a decisive perimeter.</span></p></div><div><i>2</i><p><b>Material and climate set the timing.</b><span>Typar grade, humidity and airflow control the drying window.</span></p></div><div><i>3</i><p><b>The root supplies the response.</b><span>Renewal and drying are translated into comparative pruning and branching indices.</span></p></div></div>
+      <div class="note">Comparative engineering model only. Biological outputs require calibration against physical trials.</div>
+    </aside>
+  </section>
+</main>
+<script>
+const presets={R51:{r:51,h:100},R76:{r:76,h:150},R108:{r:108,h:200},R146:{r:146,h:260}},gradeFactor={SF16:.78,SF20:1,SF32:1.34},climateBase={kyiv:{rh:58,air:1},london:{rh:82,air:.75},optimised:{rh:82,air:1.12}};let current='R108';const $=id=>document.getElementById(id),coverage=$('coverage'),gap=$('gap'),angle=$('angle'),rh=$('rh'),grade=$('grade'),climate=$('climate');
+function calculate(){const p=presets[current],C=+coverage.value/100,g=+gap.value,a=+angle.value,RH=+rh.value,gf=gradeFactor[grade.value],cb=climateBase[climate.value];$('coverOut').textContent=(C*100).toFixed(1)+'%';$('gapOut').textContent=g+' mm';$('angleOut').textContent=a+'°';$('rhOut').textContent=RH+'%';const area=Math.PI*p.r*p.r/100,typarArea=area*C,openArea=area-typarArea,dTypar=2*p.r*Math.sqrt(C),gapAir=.2+.6*Math.tanh(g/10),angleAir=1/Math.cos(a*Math.PI/180),air=Math.min(1.25,gapAir*angleAir*cb.air),humidityDrive=Math.max(.08,1-RH/100),dry=Math.max(3,8.6*gf/(humidityDrive*air*2.35)),prune=Math.max(.12,Math.min(.96,.25+(1-C)*1.15+air*.34-dry*.012)),lateral=Math.max(1.2,prune*10.3),score=Math.round(Math.max(18,Math.min(96,prune*72+air*20+(1-Math.abs(C-.74))*8)));$('areaTotal').textContent=area.toFixed(1)+' cm²';$('areaTypar').textContent=typarArea.toFixed(1)+' cm²';$('areaOpen').textContent=openArea.toFixed(1)+' cm²';$('typarDiameter').textContent=Math.round(dTypar)+' mm';$('airIndex').textContent=air.toFixed(2);$('dryTime').textContent=dry.toFixed(1)+' h';$('pruneIndex').textContent=prune.toFixed(2);$('laterals').textContent=lateral.toFixed(1);$('scoreValue').textContent=score+' / 100';$('scoreBar').style.width=score+'%';$('coverageText').textContent=(C*100).toFixed(1)+'% coverage';$('presetText').textContent=current+' · Ø'+p.r*2+' mm · h '+p.h+' mm';$('typarDisk').setAttribute('rx',(230*Math.sqrt(C)).toFixed(1));$('typarDisk').setAttribute('ry',(145*Math.sqrt(C)).toFixed(1))}
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{current=b.dataset.preset;document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('active',x===b));calculate()});[coverage,gap,angle,rh,grade,climate].forEach(el=>el.addEventListener('input',calculate));climate.addEventListener('change',()=>{rh.value=climateBase[climate.value].rh;calculate()});calculate();
+</script>
+</body>
+</html>
